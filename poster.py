@@ -1,4 +1,4 @@
-"""Render the Friday early edition with Pillow."""
+"""Render the Friday full-day edition with Pillow."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -6,7 +6,79 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
-STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
+STORIES = (('Hormuz fighting reaches summer-high intensity as Iran hits ships',
+  'Fighting in the Strait of Hormuz reached its highest intensity since summer. Iran has struck at least 15 '
+  'commercial ships in recent weeks and downed several US drones, while Tehran threatened to leave no energy '
+  'infrastructure in the region untouched, the New York Times reported. US Central Command said it has '
+  'turned 163 commercial vessels away from Iranian ports under an "ironclad blockade", and Treasury '
+  "Secretary Scott Bessent said US economic pressure had halted Iran's oil trade. Oil prices fell on Friday "
+  'as investors weighed mounting global supply against the attacks on Gulf shipping.',
+  'World Watch digest for Dec 4, 2026 (NYT / US Central Command / US Treasury)',
+  'Middle East',
+  'conflict',
+  'REPORTED',
+  'Strait of Hormuz',
+  26.6,
+  56.3),
+ ('US employers unexpectedly cut 6,000 jobs in November; unemployment dips to 4.0%',
+  'The November jobs report, released Friday Dec 4 at 8:30 a.m. ET, showed US employers cut 6,000 jobs on '
+  "net — against a forecast of 92,000 new jobs and October's gain of 144,000 — while the unemployment rate "
+  'slipped to 4.0% from 4.1%, the Bureau of Labor Statistics reported.',
+  'BLS Employment Situation, Nov 2026 (Dec 4, 2026); CNBC, Dec 4, 2026',
+  'North America',
+  'economy',
+  'OFFICIAL',
+  'Washington DC',
+  38.9,
+  -77.0),
+ ('Bitcoin falls below $50,000 for the first time since August 2024',
+  'Bitcoin slipped below $50,000 on December 4, a level not visited since August 2024 and about 60% under '
+  'its October 2025 all-time high near $126,000. The drop followed a US government warning that AI companies '
+  'had made discoveries affecting some of the encryption in use today; US spot Bitcoin ETFs saw $715.6 '
+  "million of outflows, including $420.4 million from BlackRock's fund, and Friday's intraday low was "
+  '$50,078.',
+  'CryptoNews / CoinCourier / Pluang market reports, Dec 4, 2026',
+  'global markets',
+  'finance/technology',
+  'REPORTED',
+  'New York',
+  40.7,
+  -74.0),
+ ('Record El Niño expected to peak in December and January',
+  'The World Meteorological Organization says the record El Niño is expected to peak in December and '
+  'January, with its impacts lasting into 2027.',
+  'WMO via World Watch digest for Dec 4, 2026',
+  'global',
+  'climate',
+  'OFFICIAL',
+  'Pacific Ocean',
+  -0.5,
+  -150.0),
+ ('Ebola outbreak in Congo could spread to 11 countries, models warn',
+  'Models published in Nature Health warn that the Ebola outbreak in the Democratic Republic of Congo could '
+  'spread to 11 countries in the region, especially fragile ones such as South Sudan, Burundi and the '
+  'Central African Republic.',
+  'Nature Health via World Watch digest for Dec 4, 2026',
+  'Africa',
+  'health',
+  'REPORTED',
+  'Kinshasa',
+  -4.3,
+  15.3),
+ ('Trump holds off new Iran strikes while Israel forms a government',
+  "Attention turned to whether President Trump's call to hold off on new Iran strikes until a new Israeli "
+  'government is formed will hold, as Israeli officials reportedly press Washington to renew major '
+  'operations and Gadi Eisenkot has until Sunday to present a coalition.',
+  'World Watch digest for Dec 4, 2026',
+  'Middle East / North America',
+  'politics',
+  'REPORTED',
+  'Jerusalem',
+  31.8,
+  35.2),
+ ('Woolworths misled shoppers over discounts, Australian court finds',
+  'Australian supermarket chain Woolworths misled consumers after it advertised discounts that were based on '
+  'artificially high regular prices, a court found, Reuters reported from Sydney on Friday.',
   'Reuters, SYDNEY, Dec 4',
   'Oceania',
   'business/consumer',
@@ -15,6 +87,8 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   -33.9,
   151.2),
  ("Tourism boss O'Sullivan to lead Brisbane 2032 Olympics organising committee",
+  "Veteran tourism and sports executive John O'Sullivan has been appointed chief executive of the 2032 "
+  'Brisbane Olympics organising committee, Reuters reported from Melbourne on Friday.',
   'Reuters, MELBOURNE, Dec 4',
   'Oceania',
   'sport',
@@ -22,15 +96,9 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   'Brisbane',
   -27.5,
   153.0),
- ('Oil steadies after a drop of more than 2%, eyes on Middle East disruption',
-  'Reuters, SINGAPORE, Dec 4',
-  'Asia / markets',
-  'economy',
-  'REPORTED',
-  'Singapore',
-  1.35,
-  103.8),
  ('KKR-backed InCred seeks $1bn valuation in India IPO',
+  'KKR-backed Indian firm InCred Holdings set a price band of 123–130 rupees for its 14.94 billion rupee '
+  '($160.66 million) IPO, seeking a valuation of about $1 billion, Reuters reported on Dec 4.',
   'Reuters, Dec 4',
   'Asia',
   'finance',
@@ -39,6 +107,10 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   19.1,
   72.9),
  ("Russia warns Japanese journalists as detained reporter's custody nears its limit",
+  'Russia warned Japanese journalists against overstepping their status, accusing detained journalist Imai '
+  'of violating his reporting permit, The Japan News reported at 02:00 JST on Friday Dec 4. Ambassador Akira '
+  "Muto met Deputy Foreign Minister Andrey Rudenko on Wednesday; Imai's detention period is set to expire on "
+  'Dec 12.',
   'The Japan News (Yomiuri), 04 Dec 2026, 02:00 JST',
   'Asia / Europe',
   'politics/media',
@@ -47,6 +119,9 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   55.8,
   37.6),
  ('Houthis claim four operations against targets in Saudi Arabia',
+  "Yemen's Houthis said they had carried out four military operations targeting an international airport, "
+  'energy infrastructure and military facilities in Saudi Arabia, claiming damage and casualties, Xinhua '
+  'reported at 00:19 on Dec 4 (Sanaa dateline Dec 3).',
   'Xinhua, 2026-12-04 00:19',
   'Middle East',
   'conflict',
@@ -55,6 +130,8 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   24.7,
   46.7),
  ("Shanghai's inbound arrivals pass 10 million for the year",
+  'Sustained "China Travel" fever has lifted Shanghai past 10 million annual inbound arrivals, Xinhua '
+  'reported on Dec 4.',
   'Xinhua, SHANGHAI, Dec 4',
   'Asia',
   'travel',
@@ -63,7 +140,10 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   31.2,
   121.5),
  ("UN chief alarmed as heavy rain and flooding compound Gaza's suffering",
-  'Xinhua Daily World Briefing, Dec 4 (UN spokesman, Thursday)',
+  'UN Secretary-General Antonio Guterres is alarmed by the devastating impact of heavy rains, strong winds '
+  'and flooding in Gaza, which compound the suffering of Palestinians, his spokesman said — carried in '
+  "Xinhua's Daily World Briefing for Dec 4.",
+  'Xinhua Daily World Briefing, Dec 4 (UN spokesman)',
   'Middle East',
   'humanitarian',
   'OFFICIAL',
@@ -71,6 +151,9 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   31.5,
   34.5),
  ("Brisbane teenager to be freed after magistrate calls imprisonment 'pointless and cruel'",
+  'A magistrate described the imprisonment of an intellectually disabled teenager in Brisbane as "pointless '
+  'and cruel"; the teenager, in the state\'s care, will be released from prison, ABC News reported on Friday '
+  'Dec 4 (posted 06:37 local).',
   'ABC News, Fri 4 Dec 2026',
   'Oceania',
   'society/courts',
@@ -78,15 +161,9 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   'Brisbane, nudged',
   -28.5,
   152.0),
- ('Fox and Hillier in contention at the Australian Open golf',
-  'NZ Herald, Friday, December 4, 2026',
-  'Oceania',
-  'sport',
-  'REPORTED',
-  'Melbourne',
-  -37.8,
-  145.0),
  ('Trump denies planning to sack defence chief Hegseth',
+  'US President Donald Trump dismissed a report that he is set to fire his under-fire Defence Secretary Pete '
+  'Hegseth, saying he remains "very happy" with him, The Straits Times reported in its Dec 4 roundup.',
   'The Straits Times, Dec 4, 2026',
   'North America',
   'politics',
@@ -96,40 +173,43 @@ STORIES = (('Woolworths misled shoppers over discounts, Australian court finds',
   -77.0))
 
 SUPPORT = (
-    "The court found advertised discounts used artificially high regular prices.",
-    "Tourism and sport veteran named chief executive.",
-    "US crude and fuel supplies rose.",
-    "The IPO is priced at 123–130 rupees a share.",
-    "Imai’s detention period is set to expire Dec 12.",
-    "The group claims damage and casualties at airport, energy and military sites.",
+    "Iran has struck at least 15 commercial ships.",
+    "Payrolls fell against a forecast of 92,000 new jobs.",
+    "US spot Bitcoin ETFs saw $715.6 million of outflows.",
+    "The WMO expects impacts to last into 2027.",
+    "Models flag South Sudan, Burundi and the CAR.",
+    "Israeli officials reportedly press US to resume strikes.",
 )
 FIGURES = (
+    ("163", "Vessels turned away by US"),
+    ("15+", "Commercial ships struck by Iran"),
+    ("-6,000", "US November payroll change"),
+    ("4.0%", "US unemployment"),
+    ("$50,078", "Quoted Bitcoin intraday low*"),
+    ("$715.6m", "US spot Bitcoin ETF outflows"),
+    ("11", "Countries at risk of Ebola spread"),
     ("10 million", "Shanghai inbound arrivals"),
-    ("$1bn", "InCred target valuation"),
-    ("14.94bn rupees", "InCred IPO · $160.66m"),
-    ("4", "Houthi-claimed operations"),
-    (">2%", "Oil drop before steadying"),
+    ("$1bn", "InCred IPO target valuation"),
 )
 TIMELINE = (
-    ("3 DEC 16:19", "06  Houthis claim four operations"),
-    ("3 DEC 17:00", "03  Oil steadies after a >2% drop"),
-    ("3 DEC 17:00", "05  Russia warns Japanese journalists"),
-    ("3 DEC 20:37", "09  ABC posts Brisbane teenager report"),
-    ("FRI AM LOCAL", "01 / 02  Sydney / Melbourne Reuters reports"),
+    ("00:19 BEIJING", "11  Houthis claim four operations"),
+    ("02:00 JST TOKYO", "10  Russia warns Japanese journalists"),
+    ("MORNING SYDNEY / MELBOURNE", "07 / 08  Woolworths ruling and Brisbane 2032 hire"),
+    ("06:37 BRISBANE", "14  Teenager to be freed from prison"),
+    ("DAY GENEVA", "04  WMO forecasts record El Niño peak"),
+    ("08:30 ET WASHINGTON", "02  US payrolls -6,000, jobless rate 4.0%"),
+    ("DAY NEW YORK", "03  Bitcoin reported below $50,000*"),
+    ("DAY WASHINGTON / JERUSALEM", "06  Trump holds off on new Iran strikes"),
 )
 EXCLUDED = (
-    ("THU 3 DEC (US)", "Jensen Huang’s US Senate hearing"),
+    ("THU 3 DEC (US)", "Nvidia CEO Jensen Huang’s US Senate hearing"),
     ("THU 3 DEC", "India’s delimitation bills passed"),
     ("TUE 2 – WED 3 DEC", "Sheikh Hasina’s delayed Bangladesh return"),
-    ("WED 2 – THU 3 DEC", "Kyiv opera house & shopping-centre strikes"),
+    ("WED 2 – THU 3 DEC", "Kyiv opera house and shopping-centre strikes"),
     ("THU 3 DEC", "Europa Clipper’s Earth flyby"),
     ("THU 3 DEC", "Nepal declares 3,915 missing flood victims dead"),
     ("THU 3 DEC (SYDNEY)", "5.3-magnitude Queensland earthquake"),
-)
-ALSO = (
-    "ASIA · Xiamen symposium experts call the One-China principle an “overwhelming consensus” (Xinhua)",
-    "ASIA · Ancient stories find new life where the Silk Road met the Yellow River (Xinhua)",
-    "MIDDLE EAST · Four children killed in Houthi drone attack on a displaced family’s tent in Yemen (Reuters)",
+    ("THU 3 DEC (US)", "Bitcoin’s first leg down to $50,793"),
 )
 
 # Simplified coastline outlines in longitude/latitude for the dot matrix.
@@ -209,70 +289,68 @@ def icon(draw, x, y, number):
         draw.line([(x+a, y+b) for a, b in points], fill=TEAL, width=2, joint="curve")
 
     if number == 1:
-        line([(0,4),(5,4),(8,16),(24,16),(27,7),(6,7)])
-        for offset in (9, 21):
-            draw.ellipse((x+offset,y+19,x+offset+3,y+22), fill=TEAL)
+        line([(1,14),(27,14),(21,22),(7,22),(1,14)])
+        line([(7,14),(7,8),(18,8),(18,14)])
+        line([(13,8),(13,3),(22,3)])
     elif number == 2:
-        line([(7,2),(21,2),(19,11),(14,16),(9,11),(7,2),(2,4),(5,11),(9,11)])
-        line([(21,2),(26,4),(23,11),(19,11)])
-        line([(14,16),(14,22),(7,22),(21,22)])
+        line([(2,2),(2,22),(27,22)])
+        line([(6,6),(12,11),(18,10),(25,18),(25,12)])
     elif number == 3:
-        line([(14,1),(23,14),(22,19),(18,23),(10,23),(6,19),(5,14),(14,1)])
+        label(draw, (x+6,y), "₿", 25, TEAL)
     elif number == 4:
-        line([(2,22),(2,2)])
-        line([(2,22),(26,22)])
-        line([(5,17),(12,13),(16,15),(25,5),(19,5)])
-        line([(25,5),(25,11)])
+        line([(0,9),(6,5),(13,9),(20,5),(27,9)])
+        line([(0,18),(6,14),(13,18),(20,14),(27,18)])
     elif number == 5:
-        line([(2,2),(25,2),(25,19),(2,19),(2,2)])
-        line([(6,7),(20,7)])
-        line([(6,12),(19,12)])
+        line([(9,2),(18,2),(18,8),(25,8),(25,16),(18,16),(18,22),
+              (9,22),(9,16),(2,16),(2,8),(9,8),(9,2)])
     else:
-        line([(14,2),(27,22),(1,22),(14,2)])
-        line([(14,9),(14,15)])
-        line([(14,18),(14,19)])
+        line([(8,3),(8,21)])
+        line([(19,3),(19,21)])
 
 
-def source_line(draw, x, y, width, source, tag):
-    chip_width = int(font(12).getlength(tag)) + 12
-    edge = x + width - chip_width
-    draw.rounded_rectangle((edge, y-3, x+width, y+13), radius=4, fill=CHIPS[tag])
-    label(draw, (edge+6, y), tag, 12)
-    label(draw, (x, y), source, 13, MUTED, "Medium", edge-x-5)
+def reliability_chip(draw, right, y, tag):
+    width = int(font(12).getlength(tag)) + 12
+    left = right - width
+    draw.rounded_rectangle((left, y-3, right, y+12), radius=4, fill=CHIPS[tag])
+    label(draw, (left+6, y), tag, 12)
+    return left
 
 
 def story_card(draw, number, x, y, width, height, lead):
-    headline, source, region, field, tag, *_ = STORIES[number-1]
+    headline, _, source, region, field, tag, *_ = STORIES[number-1]
     draw.rectangle((x,y,x+width,y+height), fill=WHITE)
     draw.rectangle((x,y,x+width,y+2), fill=TEAL if tag != "CLAIM" else RED)
-    badge(draw, x+19, y+20, number)
-    label(draw, (x+37,y+14), f"{region.upper()} · {field.upper()}", 13, MUTED,
-          width=width-(80 if lead else 43))
+    badge(draw, x+17, y+15, number, 10)
+    chip_left = reliability_chip(draw, x+width-9, y+10, tag)
+    label(draw, (x+31,y+9), f"{region.upper()} · {field.upper()}", 13, MUTED,
+          width=chip_left-x-(67 if lead else 36))
     if lead:
-        icon(draw, x+width-38, y+8, number)
-    end = paragraph(draw, (x+10,y+34), headline, width-20, 21 if lead else 19, 3 if lead else 4)
+        icon(draw, chip_left-32, y+2, number)
+    end = paragraph(draw, (x+9,y+(26 if lead else 25)), headline, width-18, 20 if lead else 18, 3 if lead else 2)
     if lead:
-        paragraph(draw, (x+10,end+2), SUPPORT[number-1], width-20, 14, 2, MUTED, "Medium")
-        source_line(draw, x+10, y+height-17, width-20, source, tag)
+        paragraph(draw, (x+9,end+1), SUPPORT[number-1], width-18, 15, 1, MUTED, "Medium")
+        paragraph(draw, (x+9,y+height-25), source, width-18, 13, 2, MUTED, "Medium")
     else:
-        paragraph(draw, (x+10,y+height-37), source, width-20, 12, 2, MUTED, "Medium")
-        source_line(draw, x+10, y+height-12, width-20, "", tag)
+        label(draw, (x+9,y+height-13), source, 13, MUTED, "Medium", width-18)
 
 
 def world_map(draw):
     def project(lon, lat):
-        return 34 + (lon+180)*1.19, 701 + (84-lat)*0.73
+        return 34 + (lon+180)*1.19, 765 + (84-lat)*0.89
 
     land = Image.new("1", (1024,1024))
     mask = ImageDraw.Draw(land)
     for coast in COASTS:
         mask.polygon([project(lon,lat) for lon,lat in coast], fill=1)
-    for y in range(701, 809, 4):
+    for y in range(765, 890, 4):
         for x in range(34, 465, 4):
             if land.getpixel((x,y)):
                 draw.ellipse((x,y,x+1,y+1), fill="#68948a")
-    offsets = ((29,8),(24,-20),(14,15),(-9,13),(2,-13),(21,1),
-               (11,-12),(-18,-5),(42,-6),(-12,6),(-12,8))
+    offsets = (
+        (25,-15), (-24,-8), (21,-13), (-13,8), (-8,15),
+        (-35,-22), (28,10), (21,-21), (15,15), (-2,-14),
+        (9,21), (12,-14), (-23,4), (-15,14), (9,19),
+    )
     pins = []
     for story, (dx,dy) in zip(STORIES, offsets):
         lat, lon = story[-2:]
@@ -288,51 +366,51 @@ def world_map(draw):
 def render(path):
     canvas = Image.new("RGB", (1024,1024), PAPER)
     draw = ImageDraw.Draw(canvas)
-    draw.rectangle((0,0,1023,151), fill=INK)
-    label(draw,(24,13),"WORLD NEWS",19,LIME)
-    label(draw,(876,13),"EARLY EDITION",19,LIME)
-    label(draw,(22,32),"Friday 4 December 2026",94,WHITE,width=980)
-    label(draw,(25,126),"11 STORIES  /  6 REGIONS  /  7 FIELDS",18,LIME)
-    label(draw,(25,158),"Friday so far: Australian court rulings, Asian markets and Middle East reports shape the early edition.",
-          22,width=974)
+    draw.rectangle((0,0,1023,128), fill=INK)
+    label(draw,(24,10),"One Day in 15 Stories",23,LIME)
+    label(draw,(840,12),"FULL-DAY EDITION",19,LIME)
+    label(draw,(22,31),"Friday 4 December 2026",76,WHITE,width=980)
+    label(draw,(25,106),"15 STORIES  /  7 REGIONS  /  9 FIELDS",17,LIME)
+    label(draw,(25,133),"Fighting intensified in Hormuz, US payrolls fell and the WMO forecast a record El Niño peak.",
+          21,width=974)
     for index,(value,caption) in enumerate(FIGURES):
-        x = 24 + index*196
-        draw.rectangle((x,185,x+190,233),fill=LIME)
-        label(draw,(x+8,188),value,30,width=174)
-        label(draw,(x+8,216),caption,14,width=174)
+        x = 24 + index*109
+        draw.rectangle((x,157,x+104,216),fill=LIME)
+        label(draw,(x+5,159),value,24,width=94)
+        paragraph(draw,(x+5,184),caption,94,13,3)
     for index in range(6):
         row, column = divmod(index,3)
-        story_card(draw,index+1,24+column*328,241+row*140,320,135,True)
-    for index in range(5):
-        story_card(draw,index+7,24+index*196,521,190,149,False)
+        story_card(draw,index+1,24+column*328,222+row*137,320,132,True)
+    brief_widths = ((320, 320, 320), (390, 285, 285), (310, 384, 266))
+    for row, widths in enumerate(brief_widths):
+        x = 24
+        for column, width in enumerate(widths):
+            story_card(draw,7+row*3+column,x,496+row*80,width,75,False)
+            x += width+8
 
-    draw.rectangle((24,676,1000,815),fill="#e6eee4")
-    label(draw,(35,683),"WHERE IT HAPPENED",19,TEAL)
-    label(draw,(491,683),"TIMELINE / UTC",19,TEAL)
-    label(draw,(648,685),"Friday local reports can fall on Thursday UTC.",15,MUTED)
+    draw.rectangle((24,736,1000,904),fill="#e6eee4")
+    label(draw,(35,743),"WHERE IT HAPPENED",19,TEAL)
+    label(draw,(477,743),"TIMELINE / LOCAL DATELINES",19,TEAL)
     world_map(draw)
     for index,(stamp,event) in enumerate(TIMELINE):
-        y = 704 + index*17
-        label(draw,(491,y),stamp,15,TEAL)
-        label(draw,(594,y),event,16)
-    label(draw,(491,796),"OFFICIAL · primary source   /   REPORTED · newsroom   /   CLAIM · unverified",
-          15,TEAL,width=497)
+        y = 766 + index*15
+        label(draw,(477,y),stamp,13,TEAL)
+        label(draw,(675,y),event,14,width=316)
+    label(draw,(35,888),"OFFICIAL · primary source   /   REPORTED · newsroom   /   CLAIM · unverified",
+          13,TEAL,width=432)
+    label(draw,(477,888),"*The pool’s quoted low of $50,078 is above the $50,000 threshold.",14,TEAL)
 
-    draw.rectangle((24,821,1000,933),fill=INK)
-    label(draw,(36,831),"DATE CHECK",22,LIME)
-    label(draw,(176,835),"Seen in Friday roundups and excluded from this edition",16,WHITE)
+    draw.rectangle((24,907,1000,1006),fill=INK)
+    label(draw,(36,910),"DATE CHECK",19,LIME)
+    label(draw,(167,913),"Earlier events seen in Friday’s roundups",15,WHITE)
     for index,(date,event) in enumerate(EXCLUDED):
         row,column = divmod(index,4)
-        x,y = 36+column*241, 854+row*38
+        x,y = 36+column*241, 929+row*37
         label(draw,(x,y),date,12,LIME)
-        paragraph(draw,(x,y+13),event,230,13,2,WHITE)
+        paragraph(draw,(x,y+12),event,230,13,2,WHITE)
 
-    label(draw,(24,935),"ALSO ON FRIDAY",16,TEAL)
-    for index,brief in enumerate(ALSO):
-        paragraph(draw,(24+index*328,954),brief,316,14,3,INK,"Medium")
-    draw.line((24,997,1000,997),fill=TEAL)
-    label(draw,(24,1004),"ONE DAY IN 11 STORIES",13,TEAL)
-    label(draw,(815,1004),"FRIDAY 4 DEC 2026  /  EARLY",13,TEAL)
+    label(draw,(24,1009),"ONE DAY IN 15 STORIES",13,TEAL)
+    label(draw,(781,1009),"FRIDAY 4 DEC 2026  /  FULL DAY",13,TEAL)
     canvas.save(path, format="JPEG", quality=94, subsampling=0, optimize=True)
 
 
